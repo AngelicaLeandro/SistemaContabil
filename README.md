@@ -20,12 +20,12 @@ A aplicação utilizará uma base de dados para armazenar informações essencia
 
 ## 🧩 Funcionalidades previstas
 
-- **Cadastros fiscais: gerenciamento de empresas, fornecedores, regimes tributários, produtos e regras de cálculo.
-- **Parâmetros tributários: cadastro de alíquotas, classificações fiscais, MVAs e pautas fiscais.
-- **Importação de arquivos XML: O sistema deve processar arquivos XML de NF-e de compra, verificando a unicidade da chave de
+- Cadastros fiscais: gerenciamento de empresas, fornecedores, regimes tributários, produtos e regras de cálculo.
+- Parâmetros tributários: cadastro de alíquotas, classificações fiscais, MVAs e pautas fiscais.
+- Importação de arquivos XML: O sistema deve processar arquivos XML de NF-e de compra, verificando a unicidade da chave de
 acesso de 44 dígitos para bloquear duplicidades, armazenando o arquivo original, os dados do
 cabeçalho da nota e os valores originais de todos os itens.
-- **Cálculos automatizados: aplicação das regras e dos parâmetros fiscais correspondentes a cada operação.
-- **Exibição e agrupamento dos resultados: exibiçãodo valor total do DAE apurado, o detalhamento por grupos de
+- Cálculos automatizados: aplicação das regras e dos parâmetros fiscais correspondentes a cada operação.
+- Exibição e agrupamento dos resultados: exibiçãodo valor total do DAE apurado, o detalhamento por grupos de
 cálculo, a memória de cálculo individual de cada produto e o comparativo entre os valores originais do
 XML e os valores calculados.
