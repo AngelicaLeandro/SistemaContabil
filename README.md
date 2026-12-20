@@ -6,11 +6,11 @@ O sistema tem como objetivo processar e analisar arquivos XML de notas fiscais, 
 
 A aplicação utilizará uma base de dados para armazenar informações essenciais ao processamento, incluindo:
 
-- **Regras de cálculo: parâmetros e condições que determinam como cada cálculo deve ser realizado.
+- Regras de cálculo: parâmetros e condições que determinam como cada cálculo deve ser realizado.
 
-- **Produtos: informações necessárias para identificar e analisar os produtos presentes nas notas fiscais.
+- Produtos: informações necessárias para identificar e analisar os produtos presentes nas notas fiscais.
 
-- **Tabelas auxiliares: dados complementares utilizados em cálculos e situações específicas.
+- Tabelas auxiliares: dados complementares utilizados em cálculos e situações específicas.
 
 ## 🎯 Para quem estamos construindo
 
