@@ -1,4 +1,4 @@
-# SERCON — versão integrada ao MySQL (XAMPP)
+# SERCON — Versão integrada ao MySQL (XAMPP)
 
 Esta versão substitui a conexão SQLite por PDO/MySQL e mantém as telas e funcionalidades existentes:
 - cadastro de empresas com validação de CNPJ;
