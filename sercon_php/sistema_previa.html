@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SERCON Serviços Contábeis — Sistema de Análise Fiscal (DAE)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;1,600;1,700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            serconBlue: '#00668E',
+            serconBlueDark: '#004E6D',
+            serconRed: '#E31E24',
+            serconCharcoal: '#57524F',
+            serconIce: '#F7F9FA',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F7F9FA;
+      background-image:
+        linear-gradient(135deg, rgba(0, 102, 142, 0.03) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(0, 102, 142, 0.03) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(87, 82, 79, 0.025) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(227, 30, 36, 0.015) 25%, #F7F9FA 25%);
+      background-position: 60px 0, 60px 0, 0 0, 0 0;
+      background-size: 120px 120px;
+      background-repeat: repeat;
+      color: #2D2A28;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00668E; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- TOP BRAND HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="h-1 w-full bg-serconRed"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 group focus:outline-none text-left">
+        <div class="flex items-center gap-2.5">
+          <svg width="36" height="40" viewBox="0 0 60 66" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+            <path d="M44 18C44 10 37 5 28 5C18 5 12 11 12 18.5C12 26 19 29.5 29.5 32C40 34.5 47 38.5 47 46.5" stroke="#00668E" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M13 21C13 29 20 33 30 35.5C40 38 44 41.5 44 48C44 53.5 38 56 29 56C20 56 14 52 14 46" stroke="#E31E24" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M5 62C19 56.5 41 56.5 55 62" stroke="#E31E24" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <div class="leading-none">
+            <div class="font-serif italic font-bold text-xl tracking-wide text-serconCharcoal group-hover:text-serconBlue transition-colors">SERCON</div>
+            <div class="text-[9px] font-bold tracking-[0.16em] uppercase mt-0.5">
+              <span class="text-serconBlue">SERVIÇOS</span> <span class="text-serconRed">CONTÁBEIS</span>
+            </div>
+          </div>
+        </div>
+        <div class="hidden sm:block h-8 w-px bg-slate-200 mx-1"></div>
+        <span class="hidden sm:inline-block text-xs font-medium text-serconCharcoal bg-slate-100 px-2.5 py-1 rounded-full">
+          Sistema de Análise Fiscal (DAE)
+        </span>
+      </button>
+
+      <nav class="flex items-center gap-2 sm:gap-3">
+        <button onclick="navigateTo('home')" class="text-xs sm:text-sm font-medium text-serconCharcoal hover:text-serconBlue px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors">
+          Central de Empresas
+        </button>
+        <button onclick="openCompanyModal()" class="text-xs sm:text-sm font-semibold text-white bg-serconBlue hover:bg-serconBlueDark px-3.5 py-1.5 rounded-lg shadow-sm transition-colors flex items-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          <span>Selecionar Empresa</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main id="app-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+  </main>
+
+  <!-- INSTITUTIONAL FOOTER -->
+  <footer class="mt-auto bg-serconBlue text-white">
+    <div class="h-1 w-full bg-serconRed"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 text-white/95">
+        <span class="font-semibold">SERCON Serviços Contábeis</span>
+        <span class="hidden sm:inline text-white/40">|</span>
+        <span>(87) 3861-2721</span>
+        <span class="hidden sm:inline text-white/40">|</span>
+        <span>Petrolina - PE</span>
+      </div>
+      <div class="text-white/80">Apuração DAE 058-2 — Apostila Revisada</div>
+    </div>
+  </footer>
+
+  <!-- MODAL: SELECIONAR EMPRESA -->
+  <div id="company-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl h-[520px] max-h-[90vh] flex flex-col overflow-hidden fade-in border border-slate-200">
+      <div class="bg-serconBlue px-6 py-4 flex items-center justify-between text-white shrink-0">
+        <div>
+          <h3 class="text-lg font-bold">Selecionar Empresa</h3>
+          <p class="text-xs text-white/80">Digite a Razão Social ou CNPJ para filtrar instantaneamente</p>
+        </div>
+        <button onclick="closeCompanyModal()" class="p-1.5 rounded-lg hover:bg-white/15 transition-colors" aria-label="Fechar modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 flex-1 min-h-0 flex flex-col">
+        <div class="relative mb-4 shrink-0">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="modal-search-input" type="text" placeholder="Ex.: Petrolina Alimentos, Vale ou 12.345..."
+            oninput="renderModalCompanyList(this.value)"
+            class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:border-serconBlue focus:ring-2 focus:ring-serconBlue/20 outline-none text-sm transition-all" />
+        </div>
+        <div id="modal-company-list" class="flex-1 min-h-0 overflow-y-auto space-y-2 pr-1"></div>
+      </div>
+      <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex items-center justify-between text-xs text-serconCharcoal shrink-0">
+        <span>Clique em uma empresa para abrir seu Dashboard Fiscal</span>
+        <button onclick="closeCompanyModal(); navigateTo('companies-new')" class="font-semibold text-serconBlue hover:underline">
+          + Cadastrar nova empresa
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VER MEMÓRIA DE CÁLCULO -->
+  <div id="memory-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl h-[540px] max-h-[90vh] flex flex-col overflow-hidden fade-in border border-slate-200">
+      <div class="bg-serconBlue px-6 py-4 flex items-center justify-between text-white shrink-0">
+        <div>
+          <h3 id="memory-modal-title" class="text-lg font-bold">Memória de Cálculo</h3>
+          <p id="memory-modal-subtitle" class="text-xs text-white/80">Parâmetros aplicados e expressão detalhada</p>
+        </div>
+        <button onclick="closeMemoryModal()" class="p-1.5 rounded-lg hover:bg-white/15 transition-colors" aria-label="Fechar modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="px-6 pt-3 border-b border-slate-200 bg-slate-50 flex gap-2 shrink-0">
+        <button id="mem-tab-primeiro" onclick="switchMemoryModalTab('primeiro')" class="px-4 py-2.5 text-xs font-bold border-b-2 transition-colors">
+          1º Cálculo
+        </button>
+        <button id="mem-tab-ultimo" onclick="switchMemoryModalTab('ultimo')" class="px-4 py-2.5 text-xs font-bold border-b-2 transition-colors">
+          Último Cálculo
+        </button>
+      </div>
+      <div id="memory-modal-body" class="p-6 flex-1 min-h-0 overflow-y-auto space-y-4 text-sm"></div>
+      <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex justify-end gap-2 shrink-0">
+        <button onclick="closeMemoryModal()" class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold transition-colors">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2 border-l-4 border-serconRed fade-in">
+    <span id="toast-message">Operação realizada!</span>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. MOCK DATABASE
+    // =========================================================
+    let state = {
+      currentView: 'home',
+      selectedCompanyId: 1,
+      selectedAnaliseId: 101,
+      profileTab: 'dados',
+      memoryModalContext: { type: 'group', groupIdx: 0, itemIdx: null, tab: 'ultimo' },
+      openAccordions: { 0: true },
+      filters: { competencia: 'Todas', finalidade: 'Todas', status: 'Todos' },
+      companies: [
+        {
+          id: 1,
+          razaoSocial: 'Petrolina Alimentos Ltda',
+          cnpj: '12.345.678/0001-90',
+          ie: '0345678-12',
+          uf: 'PE',
+          setor: 'Comércio de Alimentos',
+          recent: true,
+          kpis: { daeMes: 4820.510, notas: 38, pendencias: 3, devolucoes: 1 },
+          historicoTributario: [
+            { id: 1, regime: 'Simples Nacional', enquadramento: 'EPP', dataInicio: '01/01/2026', dataFim: null },
+            { id: 2, regime: 'Simples Nacional', enquadramento: 'ME', dataInicio: '01/01/2024', dataFim: '31/12/2025' }
+          ],
+          analises: [
+            {
+              id: 101,
+              competencia: '12/2026',
+              data: '14/12/2026',
+              fornecedor: 'Distribuidora Bahia Norte Ltda (BA)',
+              nota: 'NF-e 004.512',
+              chaveAcesso: '29261211222333000181550010000045121123456789',
+              finalidade: 'Revenda',
+              subFinalidadeAtivo: 'Ativo Padrão',
+              primeiroCalculo: 2040.215,
+              ultimoCalculo: 1820.005,
+              status: 'Com Devolução',
+              xmlTotais: {
+                valorProdutos: 12450.00,
+                frete: 450.00,
+                outrasDespesas: 120.50,
+                descontos: 200.00,
+                baseIcms: 12820.50,
+                icms: 1538.46,
+                icmsSt: 680.40,
+                ipi: 320.00,
+                valorTotalNota: 13820.90
+              },
+              devolucao: {
+                notaReferente: 'NF-e 004.599',
+                chaveAcessoReferente: '26261209876543000188550010000045991876543210',
+                cfop: '2202',
+                valorNota: 1120.00,
+                motivo: 'finNFe=4 + CFOP 2202 (Devolução de mercadoria adquirida)',
+                abatimentoAplicado: 220.210,
+                status: 'aplicado'
+              },
+              grupos: [
+                {
+                  regra: 'Simples Nacional — Substituição Tributária (ST)',
+                  perfil: 'MVA Interna 40,00% • Alíq. Inter 12,00% • Alíq. Int 20,50%',
+                  primeiroSubtotal: 1580.110,
+                  ultimoSubtotal: 1580.110,
+                  primeiroMemoria: 'Regra: Substituição Tributária (Apostila 4.5 • MVA 40,00%)\n• Biscoito Cream Cracker 400g: R$ 994,680\n• Leite em Pó Integral 200g: R$ 585,430\nSubtotal do Grupo (DAE) = R$ 1.580,110',
+                  ultimoMemoria: 'Regra: Substituição Tributária (Apostila 4.5 • MVA 40,00%)\n• Biscoito Cream Cracker 400g: R$ 994,680\n• Leite em Pó Integral 200g: R$ 585,430\nSubtotal do Grupo (DAE) = R$ 1.580,110',
+                  itens: [
+                    {
+                      descricao: 'Biscoito Cream Cracker 400g',
+                      ncm: '1905.31.00',
+                      cest: '17.053.00',
+                      ean: '7891112223334',
+                      valorProduto: 5200.00,
+                      ipi: 180.00,
+                      frete: 200.00,
+                      outrasDespesas: 60.00,
+                      icms: 624.00,
+                      aliquotaDestacada: 12.00,
+                      valorImposto: 994.68,
+                      baseCalculo: 7896.000,
+                      primeiro: {
+                        baseCalculo: 7896.000,
+                        dae: 994.680,
+                        memoria: 'Passo 1: Base = 5.200,000 + 180,000 + 200,000 + 60,000 = 5.640,000\nPasso 2: BC ST (+ MVA 40,00%) = 5.640,000 + 40,00% = R$ 7.896,000\nPasso 3: ICMS Interno (20,50%) = 7.896,000 × 20,50% = R$ 1.618,680\nPasso 4: ICMS Cobrado (DAE) = 1.618,680 − 624,000 = R$ 994,680'
+                      },
+                      ultimo: {
+                        baseCalculo: 7896.000,
+                        dae: 994.680,
+                        memoria: 'Passo 1: Base = 5.200,000 + 180,000 + 200,000 + 60,000 = 5.640,000\nPasso 2: BC ST (+ MVA 40,00%) = 5.640,000 + 40,00% = R$ 7.896,000\nPasso 3: ICMS Interno (20,50%) = 7.896,000 × 20,50% = R$ 1.618,680\nPasso 4: ICMS Cobrado (DAE) = 1.618,680 − 624,000 = R$ 994,680'
+                      }
+                    },
+                    {
+                      descricao: 'Leite em Pó Integral 200g',
+                      ncm: '0402.21.10',
+                      cest: '17.018.00',
+                      ean: '7892223334445',
+                      valorProduto: 4100.00,
+                      ipi: 140.00,
+                      frete: 150.00,
+                      outrasDespesas: 40.50,
+                      icms: 492.00,
+                      aliquotaDestacada: 12.00,
+                      valorImposto: 585.43,
+                      baseCalculo: 6202.700,
+                      primeiro: {
+                        baseCalculo: 6202.700,
+                        dae: 585.430,
+                        memoria: 'Passo 1: Base = 4.100,000 + 140,000 + 150,000 + 40,500 = 4.430,500\nPasso 2: BC ST (+ MVA 40,00%) = 4.430,500 + 40,00% = R$ 6.202,700\nPasso 3: ICMS Interno (20,50%) = 6.202,700 × 20,50% = R$ 1.271,554\nPasso 4: ICMS Cobrado (DAE) = 1.271,554 − 492,000 = R$ 779,554'
+                      },
+                      ultimo: {
+                        baseCalculo: 6202.700,
+                        dae: 585.430,
+                        memoria: 'Passo 1: Base = 4.100,000 + 140,000 + 150,000 + 40,500 = 4.430,500\nPasso 2: BC ST (+ MVA 40,00%) = 4.430,500 + 40,00% = R$ 6.202,700\nPasso 3: ICMS Interno (20,50%) = 6.202,700 × 20,50% = R$ 1.271,554\nPasso 4: ICMS Cobrado (DAE) = 1.271,554 − 492,000 = R$ 779,554'
+                      }
+                    }
+                  ]
+                },
+                {
+                  regra: 'Simples Nacional — Normal / Antecipação',
+                  perfil: 'Sem ST • Alíq. Inter 12,00% • Alíq. Int 20,50%',
+                  primeiroSubtotal: 460.105,
+                  ultimoSubtotal: 460.105,
+                  primeiroMemoria: 'BC Normal (R$ 5.413,000) × (20,50% − 12,00%) = R$ 460,105',
+                  ultimoMemoria: 'BC Normal (R$ 5.413,000) × (20,50% − 12,00%) = R$ 460,105',
+                  itens: [
+                    {
+                      descricao: 'Arroz Parboilizado 1kg',
+                      ncm: '1006.30.11',
+                      cest: '—',
+                      ean: '7893334445556',
+                      valorProduto: 3150.00,
+                      ipi: 0.00,
+                      frete: 100.00,
+                      outrasDespesas: 20.00,
+                      icms: 422.46,
+                      aliquotaDestacada: 12.00,
+                      valorImposto: 460.11,
+                      baseCalculo: 5413.000,
+                      primeiro: { baseCalculo: 5413.000, dae: 460.105, memoria: 'BC = R$ 5.413,000 × Dif. Alíquota (8,50%) = R$ 460,105' },
+                      ultimo: { baseCalculo: 5413.000, dae: 460.105, memoria: 'BC = R$ 5.413,000 × Dif. Alíquota (8,50%) = R$ 460,105' }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: 102,
+              competencia: '12/2026',
+              data: '10/12/2026',
+              fornecedor: 'Indústria São Francisco S/A (SP)',
+              nota: 'NF-e 089.201',
+              chaveAcesso: '35261244555666000199550010000892011987654321',
+              finalidade: 'Revenda',
+              subFinalidadeAtivo: 'Ativo Padrão',
+              primeiroCalculo: 2150.300,
+              ultimoCalculo: 2150.300,
+              status: 'Concluída',
+              xmlTotais: {
+                valorProdutos: 9800.00,
+                frete: 350.00,
+                outrasDespesas: 0.00,
+                descontos: 150.00,
+                baseIcms: 10000.00,
+                icms: 400.00,
+                icmsSt: 0.00,
+                ipi: 500.00,
+                valorTotalNota: 10500.00
+              },
+              devolucao: null,
+              grupos: [
+                {
+                  regra: 'Simples Nacional com ST (Importado)',
+                  perfil: 'Orig. 2 • Alíq. Inter 4,00% • MVA 50,00% • Alíq. Int 20,50%',
+                  primeiroSubtotal: 2150.300,
+                  ultimoSubtotal: 2150.300,
+                  primeiroMemoria: 'BC ST = (10.500,000) × 1,500 = R$ 15.750,000 | DAE = (15.750,000 × 20,50%) − 1.078,450 = R$ 2.150,300',
+                  ultimoMemoria: 'BC ST = (10.500,000) × 1,500 = R$ 15.750,000 | DAE = R$ 2.150,300',
+                  itens: [
+                    {
+                      descricao: 'Azeite de Oliva Extra Virgem 500ml',
+                      ncm: '1509.20.00',
+                      cest: '17.067.00',
+                      ean: '7894445556667',
+                      valorProduto: 9800.00,
+                      ipi: 500.00,
+                      frete: 350.00,
+                      outrasDespesas: 0.00,
+                      icms: 400.00,
+                      aliquotaDestacada: 4.00,
+                      valorImposto: 2150.30,
+                      baseCalculo: 15750.000,
+                      primeiro: { baseCalculo: 15750.000, dae: 2150.300, memoria: 'Orig. 2 (4,00%) • BC ST = R$ 15.750,000 • DAE = R$ 2.150,300' },
+                      ultimo: { baseCalculo: 15750.000, dae: 2150.300, memoria: 'Orig. 2 (4,00%) • BC ST = R$ 15.750,000 • DAE = R$ 2.150,300' }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: 103,
+              competencia: '12/2026',
+              data: '16/12/2026',
+              fornecedor: 'Atacadão Cesta & Saúde Ltda (PE)',
+              nota: 'NF-e 091.104',
+              chaveAcesso: '26261200999888000177550010000911041234567890',
+              finalidade: 'Revenda',
+              subFinalidadeAtivo: 'Ativo Padrão',
+              primeiroCalculo: 0,
+              ultimoCalculo: 0,
+              status: 'Concluída',
+              xmlTotais: {
+                valorProdutos: 1814.14,
+                frete: 0.00,
+                outrasDespesas: 0.00,
+                descontos: 0.00,
+                baseIcms: 1814.14,
+                icms: 100.15,
+                icmsSt: 0.00,
+                ipi: 0.00,
+                valorTotalNota: 1814.14
+              },
+              devolucao: null,
+              grupos: [
+                {
+                  regra: 'Cesta Básica — Todos os Regimes',
+                  perfil: 'Alíq. 2,50% • Comparação Nota × Pauta',
+                  primeiroSubtotal: 0,
+                  ultimoSubtotal: 0,
+                  primeiroMemoria: '',
+                  ultimoMemoria: '',
+                  itens: [
+                    {
+                      descricao: 'Sal Iodado Refinado (Pauta R$ 0,38/un)',
+                      ncm: '2501.00.20',
+                      cest: '—',
+                      ean: '7890001112223',
+                      valorProduto: 417.00,
+                      ipi: 0.00,
+                      frete: 0.00,
+                      outrasDespesas: 0.00,
+                      icms: 0.00,
+                      aliquotaDestacada: 12.00,
+                      valorPauta: 68.40,
+                      valorImposto: 0,
+                      baseCalculo: 0,
+                      primeiro: { baseCalculo: 0, dae: 0, memoria: '' },
+                      ultimo: { baseCalculo: 0, dae: 0, memoria: '' }
+                    }
+                  ]
+                },
+                {
+                  regra: 'Simples Nacional — Sem Redução',
+                  perfil: 'Sem ST • DIFAL 8,50% • Divisor 79,50%',
+                  semReducao: true,
+                  primeiroSubtotal: 0,
+                  ultimoSubtotal: 0,
+                  primeiroMemoria: '',
+                  ultimoMemoria: '',
+                  itens: [
+                    {
+                      descricao: 'Produto Normal (Exemplo Apostila 2.1)',
+                      ncm: '3924.10.00',
+                      cest: '—',
+                      ean: '7890001113339',
+                      valorProduto: 47.14,
+                      ipi: 0.00,
+                      frete: 0.00,
+                      outrasDespesas: 0.00,
+                      icms: 5.65,
+                      aliquotaDestacada: 12.00,
+                      semReducao: true,
+                      valorImposto: 0,
+                      baseCalculo: 0,
+                      primeiro: { baseCalculo: 0, dae: 0, memoria: '' },
+                      ultimo: { baseCalculo: 0, dae: 0, memoria: '' }
+                    }
+                  ]
+                },
+                {
+                  regra: 'Informática ST com Redução (Lei 15.946/16)',
+                  perfil: 'Agregação 40,38% • Redução 41,18% • Alíq. Int 20,50%',
+                  primeiroSubtotal: 0,
+                  ultimoSubtotal: 0,
+                  primeiroMemoria: '',
+                  ultimoMemoria: '',
+                  itens: [
+                    {
+                      descricao: 'Monitor LED 24" (Exemplo Apostila 4.4)',
+                      ncm: '8528.52.20',
+                      cest: '21.064.00',
+                      ean: '7890001114445',
+                      valorProduto: 1350.00,
+                      ipi: 0.00,
+                      frete: 0.00,
+                      outrasDespesas: 0.00,
+                      icms: 94.50,
+                      aliquotaDestacada: 7.00,
+                      mva: 40.38,
+                      reducaoInformatica: 41.18,
+                      valorImposto: 0,
+                      baseCalculo: 0,
+                      primeiro: { baseCalculo: 0, dae: 0, memoria: '' },
+                      ultimo: { baseCalculo: 0, dae: 0, memoria: '' }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: 104,
+              competencia: '12/2026',
+              data: '18/12/2026',
+              fornecedor: 'Equipamentos Industriais Sul S/A (SC)',
+              nota: 'NF-e 055.902',
+              chaveAcesso: '42261200555666000188550010000559021122334455',
+              finalidade: 'Ativo Imobilizado',
+              subFinalidadeAtivo: 'Convênio 52/91',
+              primeiroCalculo: 0,
+              ultimoCalculo: 0,
+              status: 'Concluída',
+              xmlTotais: {
+                valorProdutos: 3936.66,
+                frete: 0.00,
+                outrasDespesas: 0.00,
+                descontos: 0.00,
+                baseIcms: 3936.66,
+                icms: 202.35,
+                icmsSt: 0.00,
+                ipi: 0.00,
+                valorTotalNota: 3936.66
+              },
+              devolucao: null,
+              grupos: [
+                {
+                  regra: 'Ativo Imobilizado — Convênio ICMS 52/91',
+                  perfil: 'Alíq. Redução 3,659% • Divisor 79,50%',
+                  primeiroSubtotal: 0,
+                  ultimoSubtotal: 0,
+                  primeiroMemoria: '',
+                  ultimoMemoria: '',
+                  itens: [
+                    {
+                      descricao: 'Máquina de Embalagem (Exemplo Apostila 4.3)',
+                      ncm: '8422.30.29',
+                      cest: '—',
+                      ean: '7890001115551',
+                      valorProduto: 3936.66,
+                      ipi: 0.00,
+                      frete: 0.00,
+                      outrasDespesas: 0.00,
+                      icms: 202.35,
+                      aliquotaDestacada: 12.00,
+                      valorImposto: 0,
+                      baseCalculo: 0,
+                      primeiro: { baseCalculo: 0, dae: 0, memoria: '' },
+                      ultimo: { baseCalculo: 0, dae: 0, memoria: '' }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 2,
+          razaoSocial: 'Distribuidora Vale do São Francisco',
+          cnpj: '23.456.789/0001-11',
+          ie: '0987654-33',
+          uf: 'PE',
+          setor: 'Distribuidora de Bebidas',
+          recent: true,
+          kpis: { daeMes: 12450.000, notas: 64, pendencias: 1, devolucoes: 2 },
+          historicoTributario: [
+            { id: 1, regime: 'Lucro Presumido', enquadramento: '—', dataInicio: '01/01/2025', dataFim: null }
+          ],
+          analises: [
+            {
+              id: 201,
+              competencia: '12/2026',
+              data: '16/12/2026',
+              fornecedor: 'Cervejaria Nordeste S/A (CE)',
+              nota: 'NF-e 110.340',
+              chaveAcesso: '23261200111222000144550010001103401112223334',
+              finalidade: 'Revenda',
+              subFinalidadeAtivo: 'Ativo Padrão',
+              primeiroCalculo: 8450.000,
+              ultimoCalculo: 8450.000,
+              status: 'Concluída',
+              xmlTotais: {
+                valorProdutos: 32000.00,
+                frete: 1200.00,
+                outrasDespesas: 300.00,
+                descontos: 500.00,
+                baseIcms: 33000.00,
+                icms: 3960.00,
+                icmsSt: 4100.00,
+                ipi: 1800.00,
+                valorTotalNota: 38900.00
+              },
+              devolucao: null,
+              grupos: [
+                {
+                  regra: 'Lucro Presumido com ST + Pauta',
+                  perfil: 'MVA 35,00% • Alíq. Inter 12,00% • Alíq. Int 20,50%',
+                  primeiroSubtotal: 8450.000,
+                  ultimoSubtotal: 8450.000,
+                  primeiroMemoria: 'BC Pauta = R$ 45.962,963 × 20,50% − Crédito = R$ 8.450,000',
+                  ultimoMemoria: 'BC Pauta = R$ 45.962,963 × 20,50% − Crédito = R$ 8.450,000',
+                  itens: [
+                    {
+                      descricao: 'Refrigerante Pet 2L',
+                      ncm: '2202.10.00',
+                      cest: '03.007.00',
+                      ean: '7895556667778',
+                      valorProduto: 32000.00,
+                      ipi: 1800.00,
+                      frete: 1200.00,
+                      outrasDespesas: 300.00,
+                      icms: 3960.00,
+                      aliquotaDestacada: 12.00,
+                      valorImposto: 8450.00,
+                      baseCalculo: 45962.963,
+                      primeiro: { baseCalculo: 45962.963, dae: 8450.000, memoria: 'Pauta Fiscal Bebidas = R$ 45.962,963 • DAE = R$ 8.450,000' },
+                      ultimo: { baseCalculo: 45962.963, dae: 8450.000, memoria: 'Pauta Fiscal Bebidas = R$ 45.962,963 • DAE = R$ 8.450,000' }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: 202,
+              competencia: '12/2026',
+              data: '18/12/2026',
+              fornecedor: 'Laticínios & Grãos do Sul Ltda (PR)',
+              nota: 'NF-e 112.890',
+              chaveAcesso: '41261200333444000199550010001128901987654321',
+              finalidade: 'Revenda',
+              subFinalidadeAtivo: 'Ativo Padrão',
+              primeiroCalculo: 0,
+              ultimoCalculo: 0,
+              status: 'Concluída',
+              xmlTotais: {
+                valorProdutos: 5626.75,
+                frete: 0.00,
+                outrasDespesas: 0.00,
+                descontos: 0.00,
+                baseIcms: 5626.75,
+                icms: 403.11,
+                icmsSt: 0.00,
+                ipi: 0.00,
+                valorTotalNota: 5626.75
+              },
+              devolucao: null,
+              grupos: [
+                {
+                  regra: 'Lucro Presumido — Normal (MVA 30,00%)',
+                  perfil: 'MVA 30,00% • Alíq. Int 20,50% • Divisor 79,50%',
+                  primeiroSubtotal: 0,
+                  ultimoSubtotal: 0,
+                  primeiroMemoria: '',
+                  ultimoMemoria: '',
+                  itens: [
+                    {
+                      descricao: 'Mercadoria Normal (Exemplo Apostila 3.1)',
+                      ncm: '2106.90.90',
+                      cest: '—',
+                      ean: '7890002221111',
+                      valorProduto: 1742.69,
+                      ipi: 0.00,
+                      frete: 0.00,
+                      outrasDespesas: 0.00,
+                      icms: 122.02,
+                      aliquotaDestacada: 7.00,
+                      mva: 30.00,
+                      valorImposto: 0,
+                      baseCalculo: 0,
+                      primeiro: { baseCalculo: 0, dae: 0, memoria: '' },
+                      ultimo: { baseCalculo: 0, dae: 0, memoria: '' }
+                    }
+                  ]
+                },
+                {
+                  regra: 'Lucro Presumido — Leite e seus derivados',
+                  perfil: 'MVA 35,00% • Alíq. Int 20,50% • Divisor 79,50%',
+                  primeiroSubtotal: 0,
+                  ultimoSubtotal: 0,
+                  primeiroMemoria: '',
+                  ultimoMemoria: '',
+                  itens: [
+                    {
+                      descricao: 'Queijo Mussarela (Exemplo Apostila 3.2)',
+                      ncm: '0406.10.10',
+                      cest: '17.024.00',
+                      ean: '7890002222227',
+                      valorProduto: 184.06,
+                      ipi: 0.00,
+                      frete: 0.00,
+                      outrasDespesas: 0.00,
+                      icms: 22.09,
+                      aliquotaDestacada: 12.00,
+                      mva: 35.00,
+                      valorImposto: 0,
+                      baseCalculo: 0,
+                      primeiro: { baseCalculo: 0, dae: 0, memoria: '' },
+                      ultimo: { baseCalculo: 0, dae: 0, memoria: '' }
+                    }
+                  ]
+                },
+                {
+                  regra: 'Lucro Presumido — Pauta Arroz (Acima e Abaixo)',
+                  perfil: 'MVA 30,00% • Comparação com Pauta Fiscal',
+                  primeiroSubtotal: 0,
+                  ultimoSubtotal: 0,
+                  primeiroMemoria: '',
+                  ultimoMemoria: '',
+                  itens: [
+                    {
+                      descricao: 'Arroz Tipo 1 — Acima da Pauta (Exemplo 3.3a)',
+                      ncm: '1006.30.21',
+                      cest: '—',
+                      ean: '7890002223333',
+                      valorProduto: 1850.00,
+                      ipi: 0.00,
+                      frete: 0.00,
+                      outrasDespesas: 0.00,
+                      icms: 129.50,
+                      aliquotaDestacada: 7.00,
+                      mva: 30.00,
+                      valorPauta: 1500.00,
+                      valorImposto: 0,
+                      baseCalculo: 0,
+                      primeiro: { baseCalculo: 0, dae: 0, memoria: '' },
+                      ultimo: { baseCalculo: 0, dae: 0, memoria: '' }
+                    },
+                    {
+                      descricao: 'Arroz Tipo 2 — Abaixo da Pauta (Exemplo 3.3b)',
+                      ncm: '1006.30.21',
+                      cest: '—',
+                      ean: '7890002224449',
+                      valorProduto: 1850.00,
+                      ipi: 0.00,
+                      frete: 0.00,
+                      outrasDespesas: 0.00,
+                      icms: 129.50,
+                      aliquotaDestacada: 7.00,
+                      mva: 30.00,
+                      valorPauta: 2100.00,
+                      valorImposto: 0,
+                      baseCalculo: 0,
+                      primeiro: { baseCalculo: 0, dae: 0, memoria: '' },
+                      ultimo: { baseCalculo: 0, dae: 0, memoria: '' }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================
+    // 2. HELPERS
+    // =========================================================
+    function formatBRL(val) {
+      return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatBRL3(val) {
+      return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 3, maximumFractionDigits: 3 });
+    }
+
+    function fmtNum3(val) {
+      return Number(val || 0).toLocaleString('pt-BR', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+    }
+
+    function getCurrentRegime(company) {
+      const ativo = company.historicoTributario.find(h => !h.dataFim) || company.historicoTributario[0];
+      if (!ativo) return 'Não definido';
+      return ativo.enquadramento && ativo.enquadramento !== '—'
+        ? `${ativo.regime} — ${ativo.enquadramento}`
+        : ativo.regime;
+    }
+
+    function getStatusBadge(status) {
+      if (status === 'Concluída') return '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Concluída</span>';
+      if (status === 'Pendente') return '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">Pendente</span>';
+      if (status === 'Com Devolução') return '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-50 text-serconRed border border-red-200">Com Devolução</span>';
+      return `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${status}</span>`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
+    }
+
+    function toggleEnquadramentoField(selectId, wrapperId, fieldId) {
+      const regime = document.getElementById(selectId)?.value;
+      const wrapper = document.getElementById(wrapperId);
+      const field = document.getElementById(fieldId);
+      if (!wrapper || !field) return;
+      if (regime === 'Simples Nacional') {
+        wrapper.classList.remove('hidden');
+        field.required = true;
+      } else {
+        wrapper.classList.add('hidden');
+        field.required = false;
+        field.value = '';
+      }
+    }
+
+    // =========================================================
+    // 3. MOTOR DE CÁLCULO DA APOSTILA SERCON (DAE 058-2)
+    // =========================================================
+    const REDUCAO_ME_MEI = {
+      20.5: { 4: 4.86, 7: 5.02, 12: 5.31 },
+      25.0: { 4: 3.91, 7: 4.03, 12: 4.26 },
+      27.0: { 4: 3.80, 7: 3.92, 12: 4.15 }
+    };
+
+    const REDUCAO_EPP = {
+      20.5: { 4: 13.62, 7: 11.05, 12: 6.37 },
+      25.0: { 4: 16.41, 7: 14.52, 12: 11.08 },
+      27.0: { 4: 17.49, 7: 15.70, 12: 12.44 }
+    };
+
+    function calcularItemApostila(item, company, analise, grupo) {
+      const regimeAtivo = company.historicoTributario.find(h => !h.dataFim) || company.historicoTributario[0] || {};
+      const regime = regimeAtivo.regime || 'Simples Nacional';
+      const enq = regimeAtivo.enquadramento || 'ME';
+      const prod = Number(item.valorProduto || 0);
+      const ipi = Number(item.ipi || 0);
+      const frete = Number(item.frete || 0);
+      const out = Number(item.outrasDespesas || 0);
+      const icms = Number(item.icms || 0);
+      const aliqInter = Number(item.aliquotaDestacada || 12);
+      const aliqInt = 20.5;
+      const difal = Number((aliqInt - aliqInter).toFixed(2));
+      const baseNota = prod + ipi + frete + out;
+
+      const mvaMatch = (grupo.perfil || '').match(/(?:MVA|Agregação)[^0-9]*([0-9]+[.,][0-9]+)/i);
+      const mva = item.mva !== undefined
+        ? Number(item.mva)
+        : (mvaMatch ? parseFloat(mvaMatch[1].replace(',', '.')) : (grupo.regra.toLowerCase().includes('leite') ? 35 : 30));
+      const valorPauta = item.valorPauta !== undefined ? Number(item.valorPauta) : null;
+
+      let bc = 0;
+      let dae = 0;
+      let regraAplicada = '';
+      let passos = [];
+      let parametrosConferencia = [];
+
+      if (analise.finalidade === 'Uso e Consumo' || (analise.finalidade === 'Ativo Imobilizado' && analise.subFinalidadeAtivo === 'Ativo Padrão')) {
+        const sub = baseNota - icms;
+        bc = sub / 0.795;
+        dae = bc * (difal / 100);
+        regraAplicada = `${analise.finalidade} — DIFAL por dentro (Apostila 4.2)`;
+        parametrosConferencia = [
+          { label: 'Alíq. Interna', value: `${aliqInt.toFixed(2).replace('.', ',')}%` },
+          { label: 'DIFAL', value: `${difal.toFixed(2).replace('.', ',')}%` },
+          { label: 'Divisor', value: '79,50%' },
+          { label: 'Base Calc. (3c)', value: formatBRL3(bc) }
+        ];
+        passos = [
+          `Regra: [(Produto + IPI + Frete + Out. Desp. − ICMS) ÷ 79,50%] × DIFAL (${difal.toFixed(2).replace('.', ',')}%)`,
+          `Passo 1: ${fmtNum3(prod)} + ${fmtNum3(ipi)} + ${fmtNum3(frete)} + ${fmtNum3(out)} − ${fmtNum3(icms)} = R$ ${fmtNum3(sub)}`,
+          `Passo 2 (Base de Cálculo): ${fmtNum3(sub)} ÷ 79,50% = R$ ${fmtNum3(bc)}`,
+          `Passo 3 (ICMS Cobrado / DAE): ${fmtNum3(bc)} × ${difal.toFixed(2).replace('.', ',')}% = R$ ${fmtNum3(dae)}`
+        ];
+      } else if (analise.finalidade === 'Ativo Imobilizado' && analise.subFinalidadeAtivo === 'Convênio 52/91') {
+        const red = 3.659;
+        const sub = baseNota - icms;
+        bc = sub / 0.795;
+        dae = bc * (red / 100);
+        regraAplicada = 'Ativo Imobilizado — Convênio ICMS 52/91 (Apostila 4.3)';
+        parametrosConferencia = [
+          { label: 'Alíq. Redução', value: `${red.toFixed(3).replace('.', ',')}%` },
+          { label: 'Divisor', value: '79,50%' },
+          { label: 'Base Calc. (3c)', value: formatBRL3(bc) }
+        ];
+        passos = [
+          `Regra: BC = (Produto + IPI + Frete + Out. Desp. − ICMS) ÷ 79,50% | DAE = BC × Alíq. Redução (${red.toFixed(3).replace('.', ',')}%)`,
+          `Passo 1: ${fmtNum3(prod)} + ${fmtNum3(ipi)} + ${fmtNum3(frete)} + ${fmtNum3(out)} − ${fmtNum3(icms)} = R$ ${fmtNum3(sub)}`,
+          `Passo 2 (Base de Cálculo): ${fmtNum3(sub)} ÷ 79,50% = R$ ${fmtNum3(bc)}`,
+          `Passo 3 (ICMS Cobrado / DAE): ${fmtNum3(bc)} × ${red.toFixed(3).replace('.', ',')}% = R$ ${fmtNum3(dae)}`
+        ];
+      } else {
+        const isST = grupo.regra.toLowerCase().includes('substituição') || grupo.regra.toLowerCase().includes('st');
+        const isCesta = grupo.regra.toLowerCase().includes('cesta básica');
+        const isInfoST = grupo.regra.toLowerCase().includes('informática') || item.reducaoInformatica !== undefined;
+        const isArroz = item.descricao.toLowerCase().includes('arroz');
+
+        if (isCesta) {
+          const baseEfetiva = valorPauta !== null ? Math.max(baseNota, valorPauta) : baseNota;
+          bc = baseEfetiva;
+          dae = bc * 0.025;
+          regraAplicada = 'Cesta Básica — Todos os Regimes (Apostila 4.1)';
+          parametrosConferencia = [
+            { label: 'Alíq. Cesta', value: '2,50%' },
+            { label: 'Valor Nota', value: formatBRL(baseNota) },
+            { label: 'Valor Pauta', value: valorPauta !== null ? formatBRL(valorPauta) : 'Não inf.' },
+            { label: 'Base Usada', value: valorPauta !== null ? (baseNota >= valorPauta ? 'Nota' : 'Pauta') : 'Nota' }
+          ];
+          passos = [
+            `Regra: (Maior valor entre Nota e Pauta) × 2,5%`,
+            `Passo 1 (Comparação): Nota = R$ ${fmtNum3(baseNota)}${valorPauta !== null ? ` | Pauta = R$ ${fmtNum3(valorPauta)} → Usa R$ ${fmtNum3(bc)}` : ''}`,
+            `Passo 2 (ICMS Cobrado / DAE): ${fmtNum3(bc)} × 2,5% = R$ ${fmtNum3(dae)}`
+          ];
+        } else if (isInfoST) {
+          const redInfo = Number(item.reducaoInformatica || 41.18);
+          bc = baseNota * (1 + mva / 100);
+          const icmsInterno = bc * (aliqInt / 100);
+          const baseReduzida = icmsInterno - icms;
+          dae = baseReduzida * (redInfo / 100);
+          regraAplicada = `Informática ST com Redução — Lei 15.946/16 (Apostila 4.4 • ${redInfo.toFixed(2).replace('.', ',')}%)`;
+          parametrosConferencia = [
+            { label: 'Agregação', value: `${mva.toFixed(2).replace('.', ',')}%` },
+            { label: 'Alíq. Interna', value: `${aliqInt.toFixed(2).replace('.', ',')}%` },
+            { label: 'Redução', value: `${redInfo.toFixed(2).replace('.', ',')}%` },
+            { label: 'Base ST (3c)', value: formatBRL3(bc) }
+          ];
+          passos = [
+            `Regra: Base = [(Prod + IPI + Frete + Out. Desp. + Agregação) × ${aliqInt.toFixed(2).replace('.', ',')}%) − ICMS] | DAE = Base × ${redInfo.toFixed(2).replace('.', ',')}%`,
+            `Passo 1 (Base + Agregação ${mva.toFixed(2).replace('.', ',')}%): ${fmtNum3(baseNota)} + ${mva.toFixed(2).replace('.', ',')}% = R$ ${fmtNum3(bc)}`,
+            `Passo 2 (ICMS Interno): ${fmtNum3(bc)} × ${aliqInt.toFixed(2).replace('.', ',')}% = R$ ${fmtNum3(icmsInterno)}`,
+            `Passo 3 (Base): ${fmtNum3(icmsInterno)} − ${fmtNum3(icms)} = R$ ${fmtNum3(baseReduzida)}`,
+            `Passo 4 (ICMS Cobrado / DAE): ${fmtNum3(baseReduzida)} × ${redInfo.toFixed(2).replace('.', ',')}% = R$ ${fmtNum3(dae)}`
+          ];
+        } else if (isST) {
+          bc = baseNota * (1 + mva / 100);
+          const icmsInterno = bc * (aliqInt / 100);
+          dae = icmsInterno - icms;
+          regraAplicada = `Substituição Tributária — Todos os Regimes (Apostila 4.5 • MVA ${mva.toFixed(2).replace('.', ',')}%)`;
+          parametrosConferencia = [
+            { label: 'MVA / Agregação', value: `${mva.toFixed(2).replace('.', ',')}%` },
+            { label: 'Alíq. Interna', value: `${aliqInt.toFixed(2).replace('.', ',')}%` },
+            { label: 'Base ST (3c)', value: formatBRL3(bc) }
+          ];
+          if (valorPauta !== null) {
+            parametrosConferencia.push({ label: 'Pauta vs Nota', value: `${formatBRL(valorPauta)} (${baseNota >= valorPauta ? 'Nota maior' : 'Pauta maior'})` });
+          }
+          passos = [
+            `Regra: (Produto + IPI + Frete + Out. Desp. + Agregação) × Alíq. Interna (${aliqInt.toFixed(2).replace('.', ',')}%) − ICMS`,
+            `Passo 1 (Base s/ MVA): ${fmtNum3(prod)} + ${fmtNum3(ipi)} + ${fmtNum3(frete)} + ${fmtNum3(out)} = R$ ${fmtNum3(baseNota)}`,
+            `Passo 2 (BC ST + ${mva.toFixed(2).replace('.', ',')}%): ${fmtNum3(baseNota)} + ${mva.toFixed(2).replace('.', ',')}% = R$ ${fmtNum3(bc)}`,
+            `Passo 3 (ICMS Interno): ${fmtNum3(bc)} × ${aliqInt.toFixed(2).replace('.', ',')}% = R$ ${fmtNum3(icmsInterno)}`,
+            `Passo 4 (ICMS Cobrado / DAE): ${fmtNum3(icmsInterno)} − ${fmtNum3(icms)} = R$ ${fmtNum3(dae)}`
+          ];
+        } else if (regime === 'Simples Nacional') {
+          const tabela = enq === 'EPP' ? REDUCAO_EPP : REDUCAO_ME_MEI;
+          const semRed = !!(item.semReducao || grupo.semReducao);
+          const red = semRed ? null : tabela[aliqInt]?.[aliqInter];
+          const sub = baseNota - icms;
+          bc = sub / 0.795;
+          if (red) {
+            dae = bc * (red / 100);
+            regraAplicada = `Simples Nacional (${enq}) — Com Redução Dec. 44.650/17 (Apostila 2.2)`;
+            parametrosConferencia = [
+              { label: 'Enquadramento', value: enq },
+              { label: 'Redução Dec. 44.650', value: `${red.toFixed(2).replace('.', ',')}%` },
+              { label: 'Divisor', value: '79,50%' },
+              { label: 'Base Calc. (3c)', value: formatBRL3(bc) }
+            ];
+            passos = [
+              `Regra: [(Produto + IPI + Frete + Out. Desp. − ICMS) ÷ 79,50%] × Alíq. Redução (${red.toFixed(2).replace('.', ',')}%)`,
+              `Passo 1: ${fmtNum3(prod)} + ${fmtNum3(ipi)} + ${fmtNum3(frete)} + ${fmtNum3(out)} − ${fmtNum3(icms)} = R$ ${fmtNum3(sub)}`,
+              `Passo 2 (Base de Cálculo): ${fmtNum3(sub)} ÷ 79,50% = R$ ${fmtNum3(bc)}`,
+              `Passo 3 (ICMS Cobrado / DAE): ${fmtNum3(bc)} × ${red.toFixed(2).replace('.', ',')}% = R$ ${fmtNum3(dae)}`
+            ];
+          } else {
+            dae = bc * (difal / 100);
+            regraAplicada = 'Simples Nacional — Sem Redução (Apostila 2.1)';
+            parametrosConferencia = [
+              { label: 'DIFAL', value: `${difal.toFixed(2).replace('.', ',')}%` },
+              { label: 'Alíq. Interna', value: `${aliqInt.toFixed(2).replace('.', ',')}%` },
+              { label: 'Divisor', value: '79,50%' },
+              { label: 'Base Calc. (3c)', value: formatBRL3(bc) }
+            ];
+            passos = [
+              `Regra: [(Produto + IPI + Frete + Out. Desp. − ICMS) ÷ 79,50%] × DIFAL (${difal.toFixed(2).replace('.', ',')}%)`,
+              `Passo 1: ${fmtNum3(prod)} + ${fmtNum3(ipi)} + ${fmtNum3(frete)} + ${fmtNum3(out)} − ${fmtNum3(icms)} = R$ ${fmtNum3(sub)}`,
+              `Passo 2 (Base de Cálculo): ${fmtNum3(sub)} ÷ 79,50% = R$ ${fmtNum3(bc)}`,
+              `Passo 3 (ICMS Cobrado / DAE): ${fmtNum3(bc)} × ${difal.toFixed(2).replace('.', ',')}% = R$ ${fmtNum3(dae)}`
+            ];
+          }
+        } else if (isArroz && valorPauta !== null && baseNota < valorPauta) {
+          bc = baseNota;
+          dae = (bc * (aliqInt / 100)) - icms;
+          regraAplicada = `${regime} — Pauta Arroz (Abaixo da Pauta • Apostila 3.3b)`;
+          parametrosConferencia = [
+            { label: 'Valor Nota', value: formatBRL(baseNota) },
+            { label: 'Valor Pauta', value: formatBRL(valorPauta) },
+            { label: 'Situação', value: 'Abaixo da Pauta' },
+            { label: 'Alíq. Interna', value: `${aliqInt.toFixed(2).replace('.', ',')}%` }
+          ];
+          passos = [
+            `Regra: [(Produto + IPI + Frete + Out. Desp.) × Alíq. Interna (${aliqInt.toFixed(2).replace('.', ',')}%)] − ICMS`,
+            `Passo 1 (Comparação): Nota R$ ${fmtNum3(baseNota)} < Pauta R$ ${fmtNum3(valorPauta)}`,
+            `Passo 2 (ICMS Interno): ${fmtNum3(bc)} × ${aliqInt.toFixed(2).replace('.', ',')}% = R$ ${fmtNum3(bc * (aliqInt / 100))}`,
+            `Passo 3 (ICMS Cobrado / DAE): ${fmtNum3(bc * (aliqInt / 100))} − ${fmtNum3(icms)} = R$ ${fmtNum3(dae)}`
+          ];
+        } else {
+          const sub = baseNota - icms;
+          const bcPorDentro = sub / 0.795;
+          bc = bcPorDentro * (1 + mva / 100);
+          const icmsInterno = bc * (aliqInt / 100);
+          dae = icmsInterno - icms;
+          regraAplicada = `${regime} — Cálculo Normal c/ MVA ${mva.toFixed(2).replace('.', ',')}% (Apostila 3.1)`;
+          parametrosConferencia = [
+            { label: 'MVA', value: `${mva.toFixed(2).replace('.', ',')}%` },
+            { label: 'Alíq. Interna', value: `${aliqInt.toFixed(2).replace('.', ',')}%` },
+            { label: 'Divisor', value: '79,50%' },
+            { label: 'Base c/ MVA (3c)', value: formatBRL3(bc) }
+          ];
+          if (valorPauta !== null) {
+            parametrosConferencia.push({ label: 'Pauta vs Nota', value: `${formatBRL(valorPauta)} (${baseNota >= valorPauta ? 'Acima' : 'Abaixo'})` });
+          }
+          passos = [
+            `Regra: (((Produto + IPI + Frete + Out. Desp. − ICMS) ÷ 79,50%) + MVA) × Alíq. Interna − ICMS`,
+            `Passo 1: ${fmtNum3(prod)} + ${fmtNum3(ipi)} + ${fmtNum3(frete)} + ${fmtNum3(out)} − ${fmtNum3(icms)} = R$ ${fmtNum3(sub)}`,
+            `Passo 2 (Base por dentro): ${fmtNum3(sub)} ÷ 79,50% = R$ ${fmtNum3(bcPorDentro)}`,
+            `Passo 3 (Base + MVA ${mva.toFixed(2).replace('.', ',')}%): ${fmtNum3(bcPorDentro)} + ${mva.toFixed(2).replace('.', ',')}% = R$ ${fmtNum3(bc)}`,
+            `Passo 4 (ICMS Interno): ${fmtNum3(bc)} × ${aliqInt.toFixed(2).replace('.', ',')}% = R$ ${fmtNum3(icmsInterno)}`,
+            `Passo 5 (ICMS Cobrado / DAE): ${fmtNum3(icmsInterno)} − ${fmtNum3(icms)} = R$ ${fmtNum3(dae)}`
+          ];
+        }
+      }
+
+      dae = Math.max(0, Number(dae.toFixed(3)));
+      bc = Number(bc.toFixed(3));
+      return { baseCalculo: bc, dae, regraAplicada, parametrosConferencia, memoria: passos.join('\n') };
+    }
+
+    function recalculateNoteByApostila(company, analise, syncPrimeiro = false) {
+      let totalNota = 0;
+
+      analise.grupos.forEach(grupo => {
+        let subtotalGrupo = 0;
+        let regraGrupo = '';
+        const linhasMemoriaGrupo = [];
+
+        grupo.itens.forEach(item => {
+          const res = calcularItemApostila(item, company, analise, grupo);
+          item.baseCalculo = res.baseCalculo;
+          item.valorImposto = Number(res.dae.toFixed(2));
+          item.parametrosConferencia = res.parametrosConferencia;
+          item.regraAplicada = res.regraAplicada;
+          item.ultimo = {
+            baseCalculo: res.baseCalculo,
+            dae: res.dae,
+            memoria: res.memoria
+          };
+          if (syncPrimeiro) {
+            item.primeiro = {
+              baseCalculo: res.baseCalculo,
+              dae: res.dae,
+              memoria: res.memoria
+            };
+          }
+          regraGrupo = res.regraAplicada;
+          subtotalGrupo += res.dae;
+          linhasMemoriaGrupo.push(`• ${item.descricao}:\n${res.memoria}`);
+        });
+
+        grupo.regraAplicada = regraGrupo;
+        grupo.ultimoSubtotal = Number(subtotalGrupo.toFixed(3));
+        grupo.ultimoMemoria = `Regra Aplicada: ${regraGrupo}\n\n${linhasMemoriaGrupo.join('\n\n')}\n\nSubtotal do Grupo (DAE) = R$ ${fmtNum3(grupo.ultimoSubtotal)}`;
+        if (syncPrimeiro) {
+          grupo.primeiroSubtotal = grupo.ultimoSubtotal;
+          grupo.primeiroMemoria = grupo.ultimoMemoria;
+        }
+        totalNota += grupo.ultimoSubtotal;
+      });
+
+      if (syncPrimeiro) {
+        analise.primeiroCalculo = Math.max(0, Number(totalNota.toFixed(3)));
+      }
+      if (analise.devolucao && analise.devolucao.status !== 'desconsiderado') {
+        totalNota = Math.max(0, totalNota - analise.devolucao.abatimentoAplicado);
+      }
+      analise.ultimoCalculo = Math.max(0, Number(totalNota.toFixed(3)));
+    }
+
+    function setAbatimentoStatus(companyId, analiseId, status) {
+      const company = state.companies.find(c => c.id === companyId);
+      const analise = company.analises.find(a => a.id === analiseId);
+      if (!analise.devolucao) return;
+      analise.devolucao.status = status;
+      const somaGrupos = analise.grupos.reduce((s, g) => s + Number(g.ultimoSubtotal || 0), 0);
+      const abat = status === 'aplicado' ? analise.devolucao.abatimentoAplicado : 0;
+      analise.ultimoCalculo = Math.max(0, Number((somaGrupos - abat).toFixed(3)));
+      showToast(status === 'aplicado'
+        ? `Abatimento de ${formatBRL3(analise.devolucao.abatimentoAplicado)} aplicado ao DAE.`
+        : 'Abatimento desconsiderado. DAE recalculado sem desconto.');
+      render();
+    }
+
+    function updateNoteFinalidade(companyId, analiseId, finalidade) {
+      const company = state.companies.find(c => c.id === companyId);
+      const analise = company.analises.find(a => a.id === analiseId);
+      analise.finalidade = finalidade;
+      if (finalidade === 'Ativo Imobilizado' && !analise.subFinalidadeAtivo) {
+        analise.subFinalidadeAtivo = 'Ativo Padrão';
+      }
+      recalculateNoteByApostila(company, analise);
+      showToast(`Finalidade atualizada para "${finalidade}". Itens, grupos e memórias recalculados.`);
+      render();
+    }
+
+    function updateNoteSubFinalidade(companyId, analiseId, sub) {
+      const company = state.companies.find(c => c.id === companyId);
+      const analise = company.analises.find(a => a.id === analiseId);
+      analise.subFinalidadeAtivo = sub;
+      recalculateNoteByApostila(company, analise);
+      showToast(`Enquadramento do ativo definido como "${sub}". Itens, grupos e memórias recalculados.`);
+      render();
+    }
+
+    function toggleAccordion(idx) {
+      state.openAccordions[idx] = !state.openAccordions[idx];
+      render();
+    }
+
+    // =========================================================
+    // 4. NAVIGATION
+    // =========================================================
+    function navigateTo(view, companyId = null, analiseId = null) {
+      state.currentView = view;
+      if (companyId) state.selectedCompanyId = companyId;
+      if (analiseId) state.selectedAnaliseId = analiseId;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function render() {
+      const container = document.getElementById('app-content');
+      if (state.currentView === 'home') container.innerHTML = renderHomeView();
+      else if (state.currentView === 'dashboard') container.innerHTML = renderDashboardView();
+      else if (state.currentView === 'note') container.innerHTML = renderNoteView();
+      else if (state.currentView === 'profile') container.innerHTML = renderProfileView();
+      else if (state.currentView === 'companies') container.innerHTML = renderCompaniesView();
+      else if (state.currentView === 'companies-new') container.innerHTML = renderNewCompanyView();
+    }
+
+    // =========================================================
+    // 5. VIEWS
+    // =========================================================
+    function renderHomeView() {
+      const totalPendencias = state.companies.reduce((sum, c) => sum + c.kpis.pendencias, 0);
+      const totalDevolucoes = state.companies.reduce((sum, c) => sum + c.kpis.devolucoes, 0);
+      const recentes = state.companies.filter(c => c.recent).slice(0, 3);
+
+      return `
+        <div class="fade-in space-y-8">
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-serconRed mb-2">
+              <span class="w-2 h-2 rounded-full bg-serconRed"></span> Central de Empresas
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-bold text-serconBlue leading-tight">
+              Bem-vindo ao Sistema de Análise Fiscal
+            </h1>
+            <p class="mt-2.5 text-sm sm:text-base text-serconCharcoal max-w-2xl">
+              Apuração automatizada de DAE 058-2 conforme a Apostila de Trabalho Revisada da SERCON.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button onclick="openCompanyModal()" class="px-5 py-3 rounded-xl bg-serconBlue hover:bg-serconBlueDark text-white font-semibold text-sm shadow-sm transition-all">
+                Selecionar Empresa
+              </button>
+              <button onclick="navigateTo('companies-new')" class="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-serconBlue border-2 border-serconBlue font-semibold text-sm transition-all">
+                + Cadastrar Nova Empresa
+              </button>
+              <button onclick="navigateTo('companies')" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-serconCharcoal font-semibold text-sm transition-all">
+                Consultar Empresas (${state.companies.length})
+              </button>
+            </div>
+          </section>
+
+          <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white rounded-xl border border-amber-200 border-l-4 border-l-amber-500 p-4 flex items-center justify-between shadow-sm">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-amber-700">Resumo Global de Pendências</p>
+                <p class="text-sm text-serconCharcoal mt-1"><strong>${totalPendencias} itens</strong> aguardando revisão.</p>
+              </div>
+              <span class="text-2xl font-bold text-amber-600">${totalPendencias}</span>
+            </div>
+            <div class="bg-white rounded-xl border border-red-200 border-l-4 border-l-serconRed p-4 flex items-center justify-between shadow-sm">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-serconRed">Alertas de Devolução (SEFAZ)</p>
+                <p class="text-sm text-serconCharcoal mt-1"><strong>${totalDevolucoes} possíveis devoluções</strong> detectadas.</p>
+              </div>
+              <span class="text-2xl font-bold text-serconRed">${totalDevolucoes}</span>
+            </div>
+          </section>
+
+          <section>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-lg font-bold text-serconCharcoal">Acessadas Recentemente</h2>
+              <button onclick="openCompanyModal()" class="text-xs font-semibold text-serconBlue hover:underline">Ver todas →</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${recentes.map(c => `
+                <button onclick="navigateTo('dashboard', ${c.id})" class="text-left bg-white rounded-xl border border-slate-200 hover:border-serconBlue p-5 shadow-sm hover:shadow-md transition-all group">
+                  <div class="flex items-start justify-between gap-2">
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-serconBlue/10 text-serconBlue">${c.uf}</span>
+                    ${c.kpis.devolucoes > 0 ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-red-50 text-serconRed border border-red-200">${c.kpis.devolucoes} devolução</span>` : ''}
+                  </div>
+                  <h3 class="font-bold text-serconCharcoal group-hover:text-serconBlue mt-3 text-base">${c.razaoSocial}</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">${c.cnpj}</p>
+                  <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span class="font-medium text-serconCharcoal">${getCurrentRegime(c)}</span>
+                    <span class="font-bold text-serconBlue">${formatBRL3(c.kpis.daeMes)}</span>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderDashboardView() {
+      const company = state.companies.find(c => c.id === state.selectedCompanyId) || state.companies[0];
+      const filtered = company.analises.filter(a => {
+        const okComp = state.filters.competencia === 'Todas' || a.competencia === state.filters.competencia;
+        const okFin = state.filters.finalidade === 'Todas' || a.finalidade === state.filters.finalidade;
+        const okSt = state.filters.status === 'Todos' || a.status === state.filters.status;
+        return okComp && okFin && okSt;
+      });
+
+      return `
+        <div class="fade-in space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-l-4 border-l-serconBlue">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="text-xl sm:text-2xl font-bold text-serconBlue">${company.razaoSocial}</h1>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-serconBlue/10 text-serconBlue border border-serconBlue/20">
+                  ${getCurrentRegime(company)}
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-serconCharcoal mt-1">
+                CNPJ: <strong>${company.cnpj}</strong> • IE: ${company.ie} • UF: ${company.uf}
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openCompanyModal()" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-serconCharcoal text-xs font-semibold transition-colors">
+                ⇄ Trocar Empresa
+              </button>
+              <button onclick="navigateTo('profile')" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-serconBlue border border-serconBlue text-xs font-semibold transition-colors">
+                Perfil da Empresa
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-slate-50/70">
+              <h2 class="text-base font-bold text-serconCharcoal">Histórico de Cálculos Fiscais</h2>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <select onchange="state.filters.finalidade=this.value; render();" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white outline-none focus:border-serconBlue">
+                  <option value="Todas" ${state.filters.finalidade==='Todas'?'selected':''}>Finalidade: Todas</option>
+                  <option value="Revenda" ${state.filters.finalidade==='Revenda'?'selected':''}>Revenda</option>
+                  <option value="Uso e Consumo" ${state.filters.finalidade==='Uso e Consumo'?'selected':''}>Uso e Consumo</option>
+                  <option value="Ativo Imobilizado" ${state.filters.finalidade==='Ativo Imobilizado'?'selected':''}>Ativo Imobilizado</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-slate-100 text-serconCharcoal text-xs uppercase tracking-wider">
+                  <tr>
+                    <th class="px-4 py-3">Data</th>
+                    <th class="px-4 py-3">Fornecedor</th>
+                    <th class="px-4 py-3">Nota</th>
+                    <th class="px-4 py-3">Finalidade</th>
+                    <th class="px-4 py-3 text-center">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${filtered.map(a => `
+                    <tr onclick="navigateTo('note', ${company.id}, ${a.id})" class="cursor-pointer hover:bg-serconBlue/5 transition-colors group">
+                      <td class="px-4 py-3.5 whitespace-nowrap text-xs font-medium text-slate-600">${a.data}</td>
+                      <td class="px-4 py-3.5 font-medium text-serconCharcoal group-hover:text-serconBlue">${a.fornecedor}</td>
+                      <td class="px-4 py-3.5 whitespace-nowrap text-xs font-bold text-serconCharcoal group-hover:text-serconBlue">${a.nota}</td>
+                      <td class="px-4 py-3.5 whitespace-nowrap text-xs text-slate-600">${a.finalidade}${a.finalidade === 'Ativo Imobilizado' ? ` (${a.subFinalidadeAtivo})` : ''}</td>
+                      <td class="px-4 py-3.5 whitespace-nowrap text-center">${getStatusBadge(a.status)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNoteView() {
+      const company = state.companies.find(c => c.id === state.selectedCompanyId) || state.companies[0];
+      const analise = company.analises.find(a => a.id === state.selectedAnaliseId) || company.analises[0];
+      const t = analise.xmlTotais;
+      const abatimento = analise.devolucao ? analise.devolucao.abatimentoAplicado : 0;
+      const abatimentoAtivo = analise.devolucao ? analise.devolucao.status !== 'desconsiderado' : false;
+      const liquido = analise.ultimoCalculo;
+
+      return `
+        <div class="fade-in space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-l-4 border-l-serconBlue">
+            <div>
+              <button onclick="navigateTo('dashboard', ${company.id})" class="text-xs font-semibold text-serconBlue hover:underline mb-1 inline-block">← Voltar ao Dashboard de ${company.razaoSocial}</button>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="text-xl sm:text-2xl font-bold text-serconBlue">${analise.nota}</h1>
+                ${getStatusBadge(analise.status)}
+              </div>
+              <p class="text-xs sm:text-sm text-serconCharcoal mt-1">
+                Emitente: <strong>${analise.fornecedor}</strong> • Emissão: ${analise.data}
+              </p>
+            </div>
+            <div class="bg-serconBlue text-white px-5 py-3 rounded-xl text-right shadow-sm shrink-0">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-white/80">Valor Total do DAE</p>
+              <p class="text-2xl font-extrabold">${formatBRL3(liquido)}</p>
+            </div>
+          </div>
+
+          ${analise.devolucao ? `
+            <div class="${abatimentoAtivo ? 'bg-red-50 border-red-200 border-l-serconRed' : 'bg-slate-100 border-slate-300 border-l-slate-400'} border border-l-4 rounded-2xl p-4 sm:p-5 shadow-sm">
+              <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                <div class="space-y-1">
+                  <p class="text-xs font-bold uppercase tracking-wider ${abatimentoAtivo ? 'text-serconRed' : 'text-slate-600'}">
+                    ⚠ Devolução Detectada (${analise.devolucao.notaReferente})
+                  </p>
+                  <p class="text-sm text-slate-800">${analise.devolucao.motivo}</p>
+                  <p class="text-xs text-slate-700">Abatimento no DAE: <strong>− ${formatBRL3(abatimento)}</strong></p>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                  <button onclick="setAbatimentoStatus(${company.id}, ${analise.id}, 'desconsiderado')"
+                    class="px-3.5 py-2 rounded-xl border text-xs font-bold ${!abatimentoAtivo ? 'bg-slate-700 text-white border-slate-700' : 'bg-white text-slate-700 border-slate-300'}">
+                    Desconsiderar
+                  </button>
+                  <button onclick="setAbatimentoStatus(${company.id}, ${analise.id}, 'aplicado')"
+                    class="px-3.5 py-2 rounded-xl text-xs font-bold ${abatimentoAtivo ? 'bg-serconRed text-white' : 'bg-white text-serconRed border border-serconRed'}">
+                    Aplicar Abatimento
+                  </button>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+            <h2 class="text-base font-bold text-serconCharcoal mb-3">Valores Totais do XML da NF-e</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">Produtos</span><strong class="text-sm text-serconCharcoal">${formatBRL(t.valorProdutos)}</strong></div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">Frete</span><strong class="text-sm text-serconCharcoal">${formatBRL(t.frete)}</strong></div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">ICMS</span><strong class="text-sm text-serconCharcoal">${formatBRL(t.icms)}</strong></div>
+              <div class="p-3 rounded-xl bg-serconBlue text-white"><span class="text-white/80 block">Total da Nota</span><strong class="text-sm">${formatBRL(t.valorTotalNota)}</strong></div>
+            </div>
+          </section>
+
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
+            <h2 class="text-base font-bold text-serconCharcoal">Finalidade da Aquisição</h2>
+            <p class="text-xs text-slate-500">Alterar a finalidade recalcula automaticamente cada item, o subtotal de cada grupo e as memórias de cálculo.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              ${['Revenda', 'Uso e Consumo', 'Ativo Imobilizado'].map(opt => {
+                const active = analise.finalidade === opt;
+                return `
+                  <label class="cursor-pointer p-3.5 rounded-xl border-2 transition-all flex items-start gap-2.5 ${active ? 'border-serconBlue bg-serconBlue/5' : 'border-slate-200 hover:border-slate-300 bg-white'}">
+                    <input type="radio" name="finalidadeNota" value="${opt}" ${active ? 'checked' : ''}
+                      onchange="updateNoteFinalidade(${company.id}, ${analise.id}, '${opt}')"
+                      class="mt-0.5 accent-serconBlue w-4 h-4" />
+                    <div>
+                      <p class="font-bold text-sm ${active ? 'text-serconBlue' : 'text-serconCharcoal'}">${opt}</p>
+                    </div>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+
+            ${analise.finalidade === 'Ativo Imobilizado' ? `
+              <div class="mt-3 p-3.5 rounded-xl bg-blue-50 border border-serconBlue/30 space-y-2.5 fade-in">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-serconBlue">Enquadramento do Ativo Imobilizado:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${['Ativo Padrão', 'Convênio 52/91'].map(sub => {
+                    const isSubActive = analise.subFinalidadeAtivo === sub;
+                    return `
+                      <label class="cursor-pointer p-3 rounded-xl border-2 bg-white transition-all flex items-center gap-2.5 ${isSubActive ? 'border-serconBlue ring-2 ring-serconBlue/15' : 'border-slate-200'}">
+                        <input type="radio" name="subFinalidadeAtivo" value="${sub}" ${isSubActive ? 'checked' : ''}
+                          onchange="updateNoteSubFinalidade(${company.id}, ${analise.id}, '${sub}')"
+                          class="accent-serconBlue w-4 h-4" />
+                        <span class="text-xs font-bold text-serconCharcoal">${sub}</span>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </section>
+
+          <section class="space-y-4">
+            <h2 class="text-lg font-bold text-serconCharcoal">Cálculos Agrupados por Tipo de Regra</h2>
+            ${analise.grupos.map((g, gIdx) => {
+              const isOpen = !!state.openAccordions[gIdx];
+              return `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                  <div class="px-5 py-4 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <button onclick="toggleAccordion(${gIdx})" class="flex items-center gap-3 text-left flex-1 min-w-0">
+                      <span class="w-7 h-7 rounded-lg bg-serconBlue/10 text-serconBlue flex items-center justify-center font-bold text-sm shrink-0 transition-transform ${isOpen ? 'rotate-90' : ''}">›</span>
+                      <div class="min-w-0">
+                        <h3 class="text-base font-bold text-serconBlue truncate">${g.regra}</h3>
+                        <p class="text-xs text-slate-500">${g.itens.length} ${g.itens.length === 1 ? 'item' : 'itens'}</p>
+                      </div>
+                    </button>
+                    <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                      <div class="text-right">
+                        <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Subtotal (DAE)</p>
+                        <p class="text-lg font-extrabold text-serconCharcoal">${formatBRL3(g.ultimoSubtotal)}</p>
+                      </div>
+                      <button onclick="openGroupMemoryModal(${gIdx})" class="px-3.5 py-2 rounded-xl bg-serconBlue/10 hover:bg-serconBlue text-serconBlue hover:text-white text-xs font-bold transition-colors">
+                        Memória de Cálculo
+                      </button>
+                    </div>
+                  </div>
+                  ${isOpen ? `
+                    <div class="border-t border-slate-200 divide-y divide-slate-100">
+                      ${g.itens.map((item, iIdx) => `
+                        <div class="p-5 hover:bg-slate-50/60 transition-colors space-y-3">
+                          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                              <h4 class="font-bold text-sm text-serconCharcoal">${item.descricao}</h4>
+                              <p class="text-[11px] text-slate-500">NCM: ${item.ncm} • CEST: ${item.cest}</p>
+                            </div>
+                            <button onclick="openItemMemoryModal(${gIdx}, ${iIdx})" class="self-start sm:self-auto px-3 py-1.5 rounded-lg border border-serconBlue/30 text-serconBlue hover:bg-serconBlue hover:text-white text-xs font-semibold transition-colors">
+                              Memória do Item
+                            </button>
+                          </div>
+                          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 text-xs">
+                            <div class="bg-slate-50 px-3 py-2 rounded-lg border border-slate-200/80"><span class="text-[10px] text-slate-500 block">Produto</span><strong class="text-serconCharcoal">${formatBRL(item.valorProduto)}</strong></div>
+                            <div class="bg-slate-50 px-3 py-2 rounded-lg border border-slate-200/80"><span class="text-[10px] text-slate-500 block">IPI</span><strong class="text-serconCharcoal">${formatBRL(item.ipi)}</strong></div>
+                            <div class="bg-slate-50 px-3 py-2 rounded-lg border border-slate-200/80"><span class="text-[10px] text-slate-500 block">Frete</span><strong class="text-serconCharcoal">${formatBRL(item.frete)}</strong></div>
+                            <div class="bg-slate-50 px-3 py-2 rounded-lg border border-slate-200/80"><span class="text-[10px] text-slate-500 block">Outras Desp.</span><strong class="text-serconCharcoal">${formatBRL(item.outrasDespesas)}</strong></div>
+                            <div class="bg-slate-50 px-3 py-2 rounded-lg border border-slate-200/80"><span class="text-[10px] text-slate-500 block">ICMS</span><strong class="text-serconCharcoal">${formatBRL(item.icms)}</strong></div>
+                            <div class="bg-slate-50 px-3 py-2 rounded-lg border border-slate-200/80"><span class="text-[10px] text-slate-500 block">Alíq. Dest.</span><strong class="text-serconCharcoal">${item.aliquotaDestacada.toFixed(2).replace('.', ',')}%</strong></div>
+                            <div class="bg-serconBlue/5 px-3 py-2 rounded-lg border border-serconBlue/25"><span class="text-[10px] text-serconBlue font-semibold block">Imposto (DAE)</span><strong class="text-serconBlue">${formatBRL3(item.ultimo.dae)}</strong></div>
+                          </div>
+                          ${(item.parametrosConferencia && item.parametrosConferencia.length) ? `
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Parâmetros para conferência:</span>
+                              ${item.parametrosConferencia.map(p => `
+                                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] text-slate-700">
+                                  <span class="text-slate-500">${p.label}:</span> <strong>${p.value}</strong>
+                                </span>
+                              `).join('')}
+                            </div>
+                          ` : ''}
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </section>
+        </div>
+      `;
+    }
+
+    function renderProfileView() {
+      const company = state.companies.find(c => c.id === state.selectedCompanyId) || state.companies[0];
+      return `
+        <div class="fade-in space-y-6">
+          <div>
+            <button onclick="navigateTo('dashboard')" class="text-xs font-semibold text-serconBlue hover:underline mb-1 inline-block">← Voltar ao Dashboard</button>
+            <h1 class="text-2xl font-bold text-serconBlue">Perfil da Empresa</h1>
+            <p class="text-sm text-serconCharcoal">${company.razaoSocial} • ${company.cnpj}</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+            <p class="text-sm font-semibold text-serconCharcoal">Regime Atual: ${getCurrentRegime(company)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCompaniesView() {
+      return `
+        <div class="fade-in space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <button onclick="navigateTo('home')" class="text-xs font-semibold text-serconBlue hover:underline mb-1 inline-block">← Voltar para a Central</button>
+              <h1 class="text-2xl font-bold text-serconBlue">Empresas Cadastradas</h1>
+            </div>
+            <button onclick="navigateTo('companies-new')" class="px-4 py-2 rounded-xl bg-serconBlue text-white text-sm font-semibold">+ Nova Empresa</button>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 text-xs uppercase">
+                <tr>
+                  <th class="px-4 py-3">Razão Social</th>
+                  <th class="px-4 py-3">CNPJ</th>
+                  <th class="px-4 py-3">Regime</th>
+                  <th class="px-4 py-3 text-right">Ação</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.companies.map(c => `
+                  <tr>
+                    <td class="px-4 py-3 font-semibold">${c.razaoSocial}</td>
+                    <td class="px-4 py-3 text-xs">${c.cnpj}</td>
+                    <td class="px-4 py-3 text-xs">${getCurrentRegime(c)}</td>
+                    <td class="px-4 py-3 text-right">
+                      <button onclick="navigateTo('dashboard', ${c.id})" class="px-3 py-1 rounded-lg bg-serconBlue/10 text-serconBlue text-xs font-semibold">Abrir</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNewCompanyView() {
+      return `
+        <div class="fade-in max-w-xl mx-auto space-y-6">
+          <button onclick="navigateTo('home')" class="text-xs font-semibold text-serconBlue hover:underline">← Voltar</button>
+          <h1 class="text-2xl font-bold text-serconBlue">Cadastrar Nova Empresa</h1>
+          <form onsubmit="createCompany(event)" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+            <input name="razaoSocial" type="text" required placeholder="Razão Social" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <input name="cnpj" type="text" required placeholder="CNPJ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <select id="new-regime-select" name="regime" onchange="toggleEnquadramentoField('new-regime-select', 'new-enq-wrapper', 'new-enq-select')" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+              <option value="Simples Nacional">Simples Nacional</option>
+              <option value="Lucro Presumido">Lucro Presumido</option>
+              <option value="Lucro Real">Lucro Real</option>
+            </select>
+            <div id="new-enq-wrapper">
+              <select id="new-enq-select" name="enquadramento" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                <option value="">Selecione o enquadramento...</option>
+                <option value="MEI">MEI</option>
+                <option value="ME">ME</option>
+                <option value="EPP">EPP</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-serconBlue text-white text-sm font-semibold">Cadastrar</button>
+          </form>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 6. MODALS
+    // =========================================================
+    function openCompanyModal() {
+      const modal = document.getElementById('company-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      const input = document.getElementById('modal-search-input');
+      input.value = '';
+      renderModalCompanyList('');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeCompanyModal() {
+      const modal = document.getElementById('company-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderModalCompanyList(query) {
+      const list = document.getElementById('modal-company-list');
+      const q = (query || '').trim().toLowerCase();
+      const matches = state.companies.filter(c =>
+        c.razaoSocial.toLowerCase().includes(q) || c.cnpj.toLowerCase().includes(q)
+      );
+      list.innerHTML = matches.map(c => `
+        <button onclick="closeCompanyModal(); navigateTo('dashboard', ${c.id})"
+          class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-serconBlue hover:bg-serconBlue/5 transition-all flex items-center justify-between gap-3">
+          <div>
+            <p class="font-bold text-sm text-serconCharcoal">${c.razaoSocial}</p>
+            <p class="text-xs text-slate-500">${c.cnpj} • ${getCurrentRegime(c)}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-serconBlue/10 text-serconBlue">${c.uf}</span>
+        </button>
+      `).join('');
+    }
+
+    function openGroupMemoryModal(groupIdx) {
+      state.memoryModalContext = { type: 'group', groupIdx, itemIdx: null, tab: 'ultimo' };
+      renderMemoryModalContent();
+      const modal = document.getElementById('memory-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openItemMemoryModal(groupIdx, itemIdx) {
+      state.memoryModalContext = { type: 'item', groupIdx, itemIdx, tab: 'ultimo' };
+      renderMemoryModalContent();
+      const modal = document.getElementById('memory-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function switchMemoryModalTab(tab) {
+      state.memoryModalContext.tab = tab;
+      renderMemoryModalContent();
+    }
+
+    function renderMemoryModalContent() {
+      const company = state.companies.find(c => c.id === state.selectedCompanyId) || state.companies[0];
+      const analise = company.analises.find(a => a.id === state.selectedAnaliseId) || company.analises[0];
+      const { type, groupIdx, itemIdx, tab } = state.memoryModalContext;
+      const group = analise.grupos[groupIdx];
+
+      const btnP = document.getElementById('mem-tab-primeiro');
+      const btnU = document.getElementById('mem-tab-ultimo');
+      btnP.className = `px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${tab === 'primeiro' ? 'border-serconBlue text-serconBlue bg-white' : 'border-transparent text-slate-500'}`;
+      btnU.className = `px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${tab === 'ultimo' ? 'border-serconBlue text-serconBlue bg-white' : 'border-transparent text-slate-500'}`;
+
+      if (type === 'group') {
+        document.getElementById('memory-modal-title').textContent = `Memória do Grupo — ${group.regra}`;
+        document.getElementById('memory-modal-subtitle').textContent = `${analise.nota} • ${analise.fornecedor}`;
+        const subtotal = tab === 'primeiro' ? group.primeiroSubtotal : group.ultimoSubtotal;
+        const memoria = tab === 'primeiro' ? group.primeiroMemoria : group.ultimoMemoria;
+        document.getElementById('memory-modal-body').innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+              <p class="text-[11px] font-semibold uppercase text-slate-500">Versão Exibida</p>
+              <p class="text-base font-bold text-serconCharcoal mt-1">${tab === 'primeiro' ? '1º Cálculo' : 'Último Cálculo'}</p>
+            </div>
+            <div class="bg-serconBlue/5 rounded-xl p-4 border border-serconBlue/20">
+              <p class="text-[11px] font-semibold uppercase text-serconBlue">Subtotal do Grupo (DAE)</p>
+              <p class="text-xl font-extrabold text-serconBlue mt-0.5">${formatBRL3(subtotal)}</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-200">
+            <p class="text-[11px] font-bold uppercase text-slate-500 mb-2">Expressão de Cálculo Passo a Passo</p>
+            <p class="text-xs font-mono leading-relaxed text-slate-800 bg-slate-50 p-3 rounded-lg border border-slate-100 whitespace-pre-line">${memoria}</p>
+          </div>
+        `;
+      } else {
+        const item = group.itens[itemIdx];
+        const data = tab === 'primeiro' ? item.primeiro : item.ultimo;
+        document.getElementById('memory-modal-title').textContent = `Memória do Item — ${item.descricao}`;
+        document.getElementById('memory-modal-subtitle').textContent = `NCM: ${item.ncm} • CEST: ${item.cest}`;
+        document.getElementById('memory-modal-body').innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+              <p class="text-[11px] font-semibold uppercase text-slate-500">Base de Cálculo</p>
+              <p class="text-xl font-bold text-serconCharcoal mt-0.5">${formatBRL3(data.baseCalculo)}</p>
+            </div>
+            <div class="bg-serconBlue/5 rounded-xl p-4 border border-serconBlue/20">
+              <p class="text-[11px] font-semibold uppercase text-serconBlue">DAE do Item</p>
+              <p class="text-xl font-extrabold text-serconBlue mt-0.5">${formatBRL3(data.dae)}</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-200">
+            <p class="text-[11px] font-bold uppercase text-slate-500 mb-2">Expressão de Cálculo Passo a Passo</p>
+            <p class="text-xs font-mono leading-relaxed text-slate-800 bg-slate-50 p-3 rounded-lg border border-slate-100 whitespace-pre-line">${data.memoria}</p>
+          </div>
+        `;
+      }
+    }
+
+    function closeMemoryModal() {
+      const modal = document.getElementById('memory-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function createCompany(e) {
+      e.preventDefault();
+      const form = new FormData(e.target);
+      const regime = form.get('regime');
+      const enquadramento = form.get('enquadramento');
+      const newId = Math.max(...state.companies.map(c => c.id)) + 1;
+      state.companies.unshift({
+        id: newId,
+        razaoSocial: form.get('razaoSocial'),
+        cnpj: form.get('cnpj'),
+        ie: 'Isento',
+        uf: 'PE',
+        setor: 'Geral',
+        recent: true,
+        kpis: { daeMes: 0, notas: 0, pendencias: 0, devolucoes: 0 },
+        historicoTributario: [
+          { id: 1, regime, enquadramento: regime === 'Simples Nacional' ? enquadramento : '—', dataInicio: '01/01/2026', dataFim: null }
+        ],
+        analises: []
+      });
+      showToast('Empresa cadastrada com sucesso!');
+      navigateTo('dashboard', newId);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeCompanyModal();
+        closeMemoryModal();
+      }
+    });
+
+    window.onload = function () {
+      state.companies.forEach(company => {
+        (company.analises || []).forEach(analise => {
+          recalculateNoteByApostila(company, analise, true);
+        });
+      });
+      render();
+    };
+  </script>
+</body>
+</html>
